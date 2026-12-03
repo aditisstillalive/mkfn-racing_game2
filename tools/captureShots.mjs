@@ -15,9 +15,9 @@ const require = createRequire(join(process.env.PLAYWRIGHT_FROM || join(homedir()
 const { chromium } = require('playwright');
 
 export const SHOTS = [
-  // Cover: Lanternport at night, lap 2, a five-car pack at 190 km/h just past the line (found by scanning every
-// circuit, car and seed for the densest lap-2+ moment at 160-220 km/h; drop t to search again with minLap etc).
-  { file: '1-race-cover.jpg', scene: 'cover', args: { circuit: 'lanternport', car: 'kestrel', seed: 4, gridSlot: 5, t: 74.9 } },
+  // Cover: Saltmarsh in daylight, lap 3, a four-car pack through a bend at 153 km/h with the tow lines showing and a
+  // -0.117 delta (found by scanning Copperback and Saltmarsh for a lap-3 cornering pack at 150-210 km/h; drop t to search again).
+  { file: '1-race-cover.jpg', scene: 'cover', args: { circuit: 'saltmarsh', car: 'mako', seed: 33, gridSlot: 5, t: 153.358, zoom: 16 } },
   { file: '2-circuits-and-cars.jpg', scene: 'garage', args: {} },
   { file: '3-career.jpg', scene: 'career', args: {} },
   { file: '4-results.jpg', scene: 'results', args: {} },
