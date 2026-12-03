@@ -126,8 +126,9 @@ function drawTacho(ctx, car, x, y) {
   }
   text(ctx, car.gear === 0 ? 'R' : String(car.gear), cx, cy + 4, `54 900 center middle ${car.shiftFlash > 0 ? 'gold' : 'white'}`);
   text(ctx, `${Math.round(car.rpm).toLocaleString('en-US')} RPM`, cx, cy + 52, '12 center dim mono');
-  text(ctx, String(Math.round(Math.abs(car.forwardSpeed) * 3.6)), x + 300, y + 132, '72 900 right mono white w140');
-  text(ctx, 'KM/H', x + 300, y + 156, '15 right dim');
+  // The arc's outer edge is at x + 188, so the speed (capped at 120 px wide) never reaches it.
+  text(ctx, String(Math.round(Math.abs(car.forwardSpeed) * 3.6)), x + 324, y + 130, '60 900 right mono white w120');
+  text(ctx, 'KM/H', x + 324, y + 154, '15 right dim');
   [[car.throttle, COLORS.green, 'THR'], [car.brake, COLORS.red, 'BRK']].forEach(([value, color, label], k) => {
     bar(ctx, x + 214 + k * 46, y + 168, 40, 10, value, color);
     text(ctx, label, x + 214 + k * 46, y + 194, '10 dim');
