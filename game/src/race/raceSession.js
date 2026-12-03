@@ -42,7 +42,7 @@ export function createRace(options) {
     const racer = {
       slot, driver, car, isPlayer, profile,
       brain: createDriverBrain(isPlayer ? { ...PLAYER_DRIVER, pace: 0.99, aggression: 0.7, consistency: 0.98 } : driver, profile, createRandom(seed * 31 + slot)),
-      dist: 0, lapStartTime: 0, lapTimes: [], bestLap: Infinity, lastLap: NaN, sectorStart: 0, sectorIndex: 0,
+      dist: 0, lapStartTime: 0, lapTimes: [], bestLap: Infinity, lastLap: NaN, sectorStart: 0,
       sectorTimes: [NaN, NaN, NaN], bestSectors: [Infinity, Infinity, Infinity], lastSectors: [NaN, NaN, NaN],
       finished: false, finishTime: NaN, position: slot + 1, startPosition: slot + 1, overtakes: 0, topSpeed: 0,
       gapLog: [], driftScore: 0, driftCombo: 0, driftIdle: 0, bestDrift: 0, positionsByLap: [slot + 1], launch: null,
@@ -55,7 +55,7 @@ export function createRace(options) {
   const race = {
     track, laps, field, player, rng, time: 0, raceTime: 0, phase: 'lights', lightsOn: 0,
     holdTime: 0.5 + rng.next() * 0.9, phaseTime: 0, events: [], sparks: [], finishOrder: [],
-    autopilot: !!options.autopilot, flagTime: NaN, bestLapOverall: Infinity, fastestLapBy: null,
+    autopilot: !!options.autopilot, bestLapOverall: Infinity, fastestLapBy: null,
     playerTelemetry: { current: makeTrace(track.n), best: null, lastLap: null, laps: [] },
     options,
   };
@@ -199,7 +199,6 @@ function completeLap(race, r) {
     r.finished = true;
     r.finishTime = race.raceTime;
     race.finishOrder.push(r);
-    if (race.finishOrder.length === 1) race.flagTime = race.raceTime;
     if (r.isPlayer) {
       race.phase = 'flag';
       race.phaseTime = 0;

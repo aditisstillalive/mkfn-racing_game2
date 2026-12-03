@@ -12,8 +12,6 @@ export function createRandom(seed) {
   return {
     next,
     range: (lo, hi) => lo + (hi - lo) * next(),
-    int: (lo, hi) => lo + Math.floor(next() * (hi - lo + 1)),
-    pick: (list) => list[Math.floor(next() * list.length)],
     chance: (p) => next() < p,
   };
 }

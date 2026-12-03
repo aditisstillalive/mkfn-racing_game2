@@ -8,7 +8,7 @@ then a short source outline (paths, sizes, first declarations). The judge does n
 2. Fun and depth: braking corners (marker boards, speed profile), cars/tracks that differ, close field.
 3. Feel and polish: visible speed (streaks, zoom), drift/scrape that reads silently (smoke, skids, sparks), real start (lights).
 4. Look and originality: memorable track shapes, distinct car silhouettes, HUD kept to the edges. All names original.
-5. Structure: game/src split by job (track/, physics/, ai/, race/, render/, ui/, career/, shots/).
+5. Structure: game/src split by job (track/, physics/, ai/, race/, render/, ui/, career/); screenshot staging lives outside game/ in tools/.
 
 ## The four shots (counts visible in each)
 1. Cover, race at speed: 8-car pack braking into a corner past 150/100/50 boards, tyre smoke, skid marks,

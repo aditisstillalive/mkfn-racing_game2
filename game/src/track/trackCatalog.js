@@ -37,16 +37,6 @@ export function circuitFacts(id) {
     heavyBraking: track.corners.filter((c) => c.heavyBraking).length,
     surface: track.theme.surface,
     refLap: getProfile(track, carById(REFERENCE_CAR)).lapTime,
-    longestStraight: longestStraight(track),
   };
-}
-
-function longestStraight(track) {
-  let best = 0, run = 0;
-  for (let k = 0; k < track.n * 2; k += 1) {
-    if (Math.abs(track.curv[k % track.n]) < 1 / 400) run += track.ds; else run = 0;
-    best = Math.max(best, Math.min(run, track.length));
-  }
-  return best;
 }
 

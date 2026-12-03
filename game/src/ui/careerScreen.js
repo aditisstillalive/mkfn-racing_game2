@@ -1,5 +1,5 @@
 // Career hub: cups and events with medals, cup standings, garage with upgrades, credits and season stats.
-import { COLORS, panel, text, button, countChip, stat } from './uiKit.js';
+import { COLORS, panel, text, button, countChip } from './uiKit.js';
 import { CUPS, UPGRADES, EVENT_COUNT } from '../data/careerCups.js';
 import { CARS, carById } from '../data/cars.js';
 import { RIVALS, PLAYER_DRIVER } from '../data/drivers.js';

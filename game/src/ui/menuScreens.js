@@ -100,14 +100,12 @@ export function drawSetup(ctx, frame, hits, mouse, settings) {
     const col = k % 3, row = Math.floor(k / 3);
     const x = carX + col * 158, y = 84 + row * 150, w = 150, h = 142;
     const selected = settings.carId === car.id;
-    const locked = settings.lockedCars?.includes(car.id);
     hits.push({ x, y, w, h, action: `car:${car.id}` });
     panel(ctx, x, y, w, h, { fill: selected ? 'rgba(255,209,102,0.12)' : 'rgba(255,255,255,0.04)', stroke: selected ? COLORS.gold : COLORS.edge, lineWidth: selected ? 2 : 1 });
     const livery = selected ? PLAYER_DRIVER : RIVALS[k * 2 % RIVALS.length];
     drawCarIcon(ctx, car, livery, x + w / 2, y + 62, 16 * (4.2 / Math.max(4.2, car.length)) * 1.05, -Math.PI / 2);
     text(ctx, car.name, x + w / 2, y + 122, `13 900 center w${Math.round(w - 12)}`);
     text(ctx, car.body === 'open' ? 'OPEN-WHEEL' : car.body.toUpperCase(), x + w / 2, y + 136, `9 center dim w${Math.round(w - 12)}`);
-    if (locked) text(ctx, 'LOCKED', x + w - 8, y + 18, '10 900 right red');
   });
   const car = carById(settings.carId);
   const r = carRatings(car);

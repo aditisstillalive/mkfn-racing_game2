@@ -77,7 +77,7 @@ export function placeBrakeBoards(track, profile, topSpeed) {
     const outside = -corner.dir;
     for (const metres of [150, 100, 50]) {
       const i = (corner.entry - Math.round(metres / track.ds) + track.n) % track.n;
-      boards.push({ index: i, metres, side: outside, corner: corner.number });
+      boards.push({ index: i, metres, side: outside });
     }
   }
   track.brakeBoards = boards;

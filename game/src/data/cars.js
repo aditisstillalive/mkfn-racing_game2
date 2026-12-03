@@ -4,37 +4,37 @@ export const CARS = [
   {
     id: 'vesper', name: 'Vesper F-Open', maker: 'Vesper Works', body: 'open', length: 4.9, width: 1.9,
     mass: 640, powerToWeight: 430, topSpeed: 84, grip: 1.12, downforce: 0.00011, brake: 17, steer: 0.36,
-    rearBalance: 1.0, looseSkill: 0.0, gears: 8, redline: 13000, price: 9000, unlockCup: 3,
+    rearBalance: 1.0, looseSkill: 0.0, gears: 8, redline: 13000, price: 9000,
     blurb: 'Exposed wheels, two wings, no forgiveness.',
   },
   {
     id: 'kestrel', name: 'Kestrel LMP', maker: 'Kestrel Aero', body: 'proto', length: 4.8, width: 2.0,
     mass: 900, powerToWeight: 400, topSpeed: 81, grip: 1.08, downforce: 0.0001, brake: 15.5, steer: 0.34,
-    rearBalance: 1.0, looseSkill: 0.05, gears: 7, redline: 9500, price: 7500, unlockCup: 3,
+    rearBalance: 1.0, looseSkill: 0.05, gears: 7, redline: 9500, price: 7500,
     blurb: 'Closed prototype that glues itself down at speed.',
   },
   {
     id: 'mako', name: 'Mako GT', maker: 'Mako Motor Co', body: 'gt', length: 4.6, width: 2.0,
     mass: 1250, powerToWeight: 310, topSpeed: 73, grip: 1.04, downforce: 0.00004, brake: 12.5, steer: 0.38,
-    rearBalance: 0.98, looseSkill: 0.1, gears: 6, redline: 8200, price: 4200, unlockCup: 1,
+    rearBalance: 0.98, looseSkill: 0.1, gears: 6, redline: 8200, price: 4200,
     blurb: 'The balanced grand tourer. Brakes late, turns in clean.',
   },
   {
     id: 'ironhide', name: 'Ironhide V8', maker: 'Ironhide Bros', body: 'muscle', length: 5.0, width: 2.05,
     mass: 1550, powerToWeight: 330, topSpeed: 71, grip: 0.95, downforce: 0, brake: 10, steer: 0.37,
-    rearBalance: 0.95, looseSkill: 0.15, gears: 5, redline: 6800, price: 3800, unlockCup: 1,
+    rearBalance: 0.95, looseSkill: 0.15, gears: 5, redline: 6800, price: 3800,
     blurb: 'Long hood, huge torque, brakes like a promise.',
   },
   {
     id: 'bramble', name: 'Bramble R4', maker: 'Bramble Rallye', body: 'rally', length: 4.1, width: 1.85,
     mass: 1180, powerToWeight: 255, topSpeed: 63, grip: 1.0, downforce: 0.00002, brake: 11.5, steer: 0.42,
-    rearBalance: 0.95, looseSkill: 0.55, gears: 6, redline: 7600, price: 2000, unlockCup: 0,
+    rearBalance: 0.95, looseSkill: 0.55, gears: 6, redline: 7600, price: 2000,
     blurb: 'Hatchback on stilts. Throws itself sideways on dirt.',
   },
   {
     id: 'pip', name: 'Pip Kei Sport', maker: 'Pip Motors', body: 'kei', length: 3.4, width: 1.5,
     mass: 720, powerToWeight: 175, topSpeed: 52, grip: 1.0, downforce: 0, brake: 11, steer: 0.46,
-    rearBalance: 0.97, looseSkill: 0.25, gears: 5, redline: 8500, price: 0, unlockCup: 0,
+    rearBalance: 0.97, looseSkill: 0.25, gears: 5, redline: 8500, price: 0,
     blurb: 'Tiny, boxy and impossible to unsettle.',
   },
 ];
