@@ -8,7 +8,6 @@ let last = performance.now();
 function loop(now) {
   frame(app, Math.min(0.05, (now - last) / 1000));
   last = now;
-  window.__shotReady = true;
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
