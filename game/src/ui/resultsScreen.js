@@ -34,7 +34,7 @@ export function drawResults(ctx, frame, hits, mouse, data) {
     text(ctx, c.driver.name, tx + 68, y + 21, `15 ${c.isPlayer ? COLORS.accent : COLORS.text} w150`);
     text(ctx, c.driver.code, tx + 68, y + 36, '10 dim');
     text(ctx, c.car.name, tx + 230, y + 27, '13 700 text w120');
-    text(ctx, k === 0 ? formatTime(c.totalTime) : formatGap(c.gap), tx + 360, y + 27, '14 mono w120');
+    text(ctx, k === 0 ? formatTime(c.totalTime) : c.lapsDown ? `+${c.lapsDown} LAP${c.lapsDown > 1 ? 'S' : ''}` : formatGap(c.gap), tx + 360, y + 27, '14 mono w120');
     text(ctx, formatTime(c.bestLap), tx + 490, y + 27, `14 mono ${c.fastestLap ? COLORS.purple : COLORS.text} w100`);
     const gained = c.startPosition - c.position;
     text(ctx, gained > 0 ? `▲${gained}` : gained < 0 ? `▼${-gained}` : '—', tx + 600, y + 27, `14 900 ${gained > 0 ? COLORS.green : gained < 0 ? COLORS.red : COLORS.dim}`);
@@ -60,7 +60,7 @@ export function drawResults(ctx, frame, hits, mouse, data) {
   drawLapsAndSectors(ctx, classification, 24, ay + 76, 760, Math.max(96, H - 82 - (ay + 76)));
   const by = H - 70;
   if (earned != null) text(ctx, `+${earned.toLocaleString('en-US')} CR EARNED`, 24, by + 32, '22 900 gold');
-  button(ctx, hits, 'RETRY', W - 420, by, 160, 48, 'retry', { mouse });
+  if (earned == null) button(ctx, hits, 'RETRY', W - 420, by, 160, 48, 'retry', { mouse });
   button(ctx, hits, 'CONTINUE ▶', W - 248, by, 224, 48, 'continue', { mouse, active: true, size: 18 });
 }
 

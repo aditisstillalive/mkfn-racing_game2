@@ -1,7 +1,7 @@
 // Screen flow (title, setup, career, race, results), the frame loop, input routing and race-to-career wiring.
 import { createRace, advanceRace, classify } from './race/raceSession.js';
 import { CUPS } from './data/careerCups.js';
-import { CARS } from './data/cars.js';
+import { CARS, mixedField } from './data/cars.js';
 import { CIRCUITS } from './data/circuits.js';
 import { createEffects, updateEffects } from './render/raceEffects.js';
 import { createCamera, followCar } from './render/camera.js';
@@ -11,7 +11,7 @@ import { uiFrame, beginUI } from './ui/uiKit.js';
 import { drawTitle, drawSetup, drawHelp, DIFFICULTIES } from './ui/menuScreens.js';
 import { drawCareer, currentCup } from './ui/careerScreen.js';
 import { drawResults } from './ui/resultsScreen.js';
-import { loadCareer, recordCareerRace, buyUpgrade, buyCar, nextEvent, cupRivals } from './career/careerState.js';
+import { loadCareer, recordCareerRace, buyUpgrade, buyCar, nextEvent, cupRivals, cupNeedsRetry, retryCup } from './career/careerState.js';
 import { installControls, takePressed, takeClicks, drivingInput, mouse } from './core/controls.js';
 import { initAudio, updateAudio, beep, thump, toggleMute } from './audio/engineAudio.js';
 
@@ -53,9 +53,9 @@ export function startRace(app, overrides = {}) {
   const trial = s.mode === 'trial';
   const difficulty = DIFFICULTIES.find((d) => d.id === s.difficulty) || DIFFICULTIES[1];
   const opts = {
-    circuitId: s.circuitId, laps: s.laps, playerCar: s.carId, rivalCars: s.carId, seed: Math.floor(performance.now()) % 100000,
+    circuitId: s.circuitId, laps: s.laps, playerCar: s.carId, rivalCars: mixedField(s.carId), seed: Math.floor(performance.now()) % 100000,
     gridSlot: trial ? 0 : s.gridSlot, fieldSize: trial ? 1 : undefined, paceScale: difficulty.pace,
-    upgrades: app.career.upgrades[s.carId], ...overrides,
+    ...overrides,
   };
   app.race = createRace(opts);
   app.raceOptions = opts;
@@ -71,6 +71,7 @@ function startCareerEvent(app) {
   const career = app.career;
   const k = currentCup(career);
   const cup = CUPS[k];
+  if (cupNeedsRetry(career, k)) retryCup(career, k);
   const j = nextEvent(career, k);
   if (j >= cup.events.length) return;
   if (!cup.cars.includes(career.selectedCar)) {
@@ -119,9 +120,7 @@ function handleAction(app, action) {
     if (app.career.owned.includes(arg)) app.career.selectedCar = arg;
     else buyCar(app.career, arg) && (app.career.selectedCar = arg);
   } else if (name === 'upgrade') buyUpgrade(app.career, app.career.selectedCar, arg);
-  else if (name === 'retry') {
-    if (app.careerContext) { app.screen = 'career'; } else startRace(app, app.raceOptions);
-  } else if (name === 'continue') app.screen = app.careerContext ? 'career' : 'setup';
+  else if (name === 'retry' && !app.careerContext) startRace(app, app.raceOptions); else if (name === 'continue') app.screen = app.careerContext ? 'career' : 'setup';
 }
 
 function handleKeys(app) {

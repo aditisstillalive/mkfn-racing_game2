@@ -31,7 +31,7 @@ export function driveAI(brain, car, track, others, dt, rubber = 1, raceTime = 0)
   if (brain.reverseFor > 0) {
     brain.reverseFor -= dt;
     brain.stuck = 0;
-    return { steer: facing > 0 ? 1 : -1, throttle: 0, brake: 1, handbrake: false };
+    return { steer: facing > 0 ? -1 : 1, throttle: 0, brake: 1, handbrake: false };
   }
   const pace = brain.driver.pace * brain.lapWobble * rubber;
   const limit = track.width / 2 - car.spec.width * 0.7;

@@ -56,6 +56,16 @@ export function cupUnlocked(career, cupIndex) {
   return place <= 3;
 }
 
+// A finished cup without a podium keeps the next one locked: racing it again clears its results (credits stay).
+export function cupNeedsRetry(career, cupIndex) {
+  return nextEvent(career, cupIndex) >= CUPS[cupIndex].events.length && cupIndex + 1 < CUPS.length && !cupUnlocked(career, cupIndex + 1);
+}
+
+export function retryCup(career, cupIndex) {
+  career.cups[cupIndex].results = [];
+  saveCareer(career);
+}
+
 export function nextEvent(career, cupIndex) {
   return career.cups[cupIndex].results.length;
 }

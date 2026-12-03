@@ -38,7 +38,7 @@ export function drivingInput() {
   const left = isHeld('ArrowLeft', 'KeyA'), right = isHeld('ArrowRight', 'KeyD');
   return {
     steer: (right ? 1 : 0) - (left ? 1 : 0),
-    throttle: isHeld('ArrowUp', 'KeyW') ? 1 : isHeld('ShiftLeft') ? 0.75 : 0,
+    throttle: isHeld('ArrowUp', 'KeyW') ? 1 : isHeld('ShiftLeft', 'ShiftRight') ? 0.75 : 0,
     brake: isHeld('ArrowDown', 'KeyS') ? 1 : 0,
     handbrake: isHeld('Space'),
   };

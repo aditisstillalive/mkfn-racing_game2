@@ -158,14 +158,14 @@ function updateProgress(race, r, dt, controls) {
     const within = ((x % L) + L) % L;
     return within < track.sectors[0] * track.ds ? 0 : within < track.sectors[1] * track.ds ? 1 : 2;
   };
-  if (r.dist >= 0 && sec(r.dist) !== sec(before) && lapNow === lapBefore) {
-    const done = sec(before);
+  const done = sec(before);
+  if (r.dist >= 0 && sec(r.dist) === done + 1 && lapNow === lapBefore && Number.isNaN(r.sectorTimes[done])) {
     const t = race.raceTime - r.sectorStart;
     r.sectorTimes[done] = t;
     r.bestSectors[done] = Math.min(r.bestSectors[done], t);
     r.sectorStart = race.raceTime;
   }
-  if (lapNow > lapBefore && lapNow >= 1) completeLap(race, r);
+  if (lapNow > lapBefore && lapNow > r.lapTimes.length) completeLap(race, r);
 }
 
 function completeLap(race, r) {
@@ -272,13 +272,15 @@ export function liveDelta(race) {
 
 export function classify(race) {
   const order = race.order || race.field;
-  const leader = order[0];
+  const L = race.track.length;
+  const projected = (r) => (r.finished ? r.finishTime : race.raceTime + Math.max(0, race.laps * L - r.dist) / (L / r.profile.lapTime));
+  const leaderTime = projected(order[0]);
   return order.map((r, k) => {
-    const projected = r.finished ? r.finishTime : race.raceTime + Math.max(0, race.laps * race.track.length - r.dist) / Math.max(20, r.car.speed * 0.85 || 30);
+    const totalTime = projected(r);
     return {
-      position: k + 1, driver: r.driver, car: r.car.spec, isPlayer: r.isPlayer, totalTime: projected,
-      gap: k === 0 ? 0 : projected - (leader.finished ? leader.finishTime : projected), bestLap: r.bestLap,
-      lapTimes: r.lapTimes, points: POINTS[k] ?? 0, startPosition: r.startPosition, overtakes: r.overtakes,
+      position: k + 1, driver: r.driver, car: r.car.spec, isPlayer: r.isPlayer, totalTime, gap: totalTime - leaderTime,
+      lapsDown: r.finished || !order[0].finished ? 0 : Math.floor((race.laps * L - r.dist) / L),
+      bestLap: r.bestLap, lapTimes: r.lapTimes, points: POINTS[k] ?? 0, startPosition: r.startPosition, overtakes: r.overtakes,
       positionsByLap: r.finished ? r.positionsByLap : [...r.positionsByLap, k + 1], topSpeed: r.topSpeed, drift: r.driftScore, bestSectors: r.bestSectors,
       fastestLap: race.fastestLapBy === r,
     };

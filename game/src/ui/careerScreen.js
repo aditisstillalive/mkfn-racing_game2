@@ -6,9 +6,10 @@ import { RIVALS, PLAYER_DRIVER } from '../data/drivers.js';
 import { getTrack } from '../track/trackCatalog.js';
 import { drawCircuitOutline } from '../render/minimap.js';
 import { drawCarIcon } from '../render/carSprites.js';
-import { cupStandings, cupUnlocked, nextEvent } from '../career/careerState.js';
+import { cupStandings, cupUnlocked, nextEvent, cupNeedsRetry } from '../career/careerState.js';
 import { drawBackdropGrid } from './menuScreens.js';
 
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const MEDAL = { 1: '#ffd166', 2: '#cfd6e6', 3: '#d29a5c' };
 
 export function currentCup(career) {
@@ -44,9 +45,10 @@ export function drawCareer(ctx, frame, hits, mouse, career, ui) {
   button(ctx, hits, 'BACK', 24, by, 150, 46, 'title', { mouse });
   const k = currentCup(career);
   const n = nextEvent(career, k);
-  const label = n < CUPS[k].events.length ? `RACE ${CUPS[k].name.toUpperCase()} · ROUND ${n + 1} ▶` : 'SEASON COMPLETE';
+  const name = CUPS[k].name.toUpperCase();
+  const label = n < CUPS[k].events.length ? `RACE ${name} · ROUND ${n + 1} ▶` : cupNeedsRetry(career, k) ? `RETRY ${name} · PODIUM UNLOCKS NEXT ▶` : 'SEASON COMPLETE';
   button(ctx, hits, label, 190, by, 400, 46, 'career-race', { mouse, active: true, size: 16 });
-  text(ctx, `${career.races} races · ${career.wins} wins · ${career.podiums} podiums · drift ${Math.round(career.driftTotal).toLocaleString('en-US')}`, 610, by + 30, '13 700 dim w220');
+  text(ctx, `${plural(career.races, 'race')} · ${plural(career.wins, 'win')} · ${plural(career.podiums, 'podium')} · drift ${Math.round(career.driftTotal).toLocaleString('en-US')}`, 610, by + 30, '13 700 dim w220');
 }
 
 function drawCupRow(ctx, hits, career, cup, k, x, y, w, active) {
