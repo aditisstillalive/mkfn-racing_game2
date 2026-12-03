@@ -209,11 +209,13 @@ function completeLap(race, r) {
 
 function recordTelemetry(race, r, controls) {
   const tel = race.playerTelemetry.current;
+  // Time each trace from its first sample past the line, so lap 1's standing start behind it doesn't count.
+  if (tel.zero === undefined) tel.zero = race.raceTime - r.lapStartTime;
   const i = r.car.index;
   tel.speed[i] = r.car.speed;
   tel.throttle[i] = r.car.throttle;
   tel.brake[i] = r.car.brake;
-  if (Number.isNaN(tel.time[i])) tel.time[i] = race.raceTime - r.lapStartTime;
+  if (Number.isNaN(tel.time[i])) tel.time[i] = race.raceTime - r.lapStartTime - tel.zero;
 }
 
 function scoreDrift(race, r, dt) {
