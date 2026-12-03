@@ -63,13 +63,14 @@ export function upgradedCar(car, upgrades = { engine: 0, tyres: 0, brakes: 0 }) 
   };
 }
 
+// Fastest first, by reference lap: Bramble out-laps Ironhide on five of the six circuits (all but Mossdeep).
 const PACE_ORDER = ['vesper', 'kestrel', 'mako', 'bramble', 'ironhide', 'pip'];
 
 // A quick race grid: the player's class with the classes either side of it in pace, so a field mixes
 // silhouettes and handling yet stays close. Returns one car id per grid slot.
 export function mixedField(carId, size = 8) {
-  const i = PACE_ORDER.indexOf(carId);
+  const i = Math.max(0, PACE_ORDER.indexOf(carId));
   const near = [PACE_ORDER[i], PACE_ORDER[Math.max(0, i - 1)], PACE_ORDER[Math.min(PACE_ORDER.length - 1, i + 1)]];
   const pool = [...new Set(near)];
-  return Array.from({ length: size }, (_, k) => pool[(k * 2 + 1) % pool.length]);
+  return Array.from({ length: size }, (_, k) => pool[k % pool.length]);
 }
