@@ -152,7 +152,8 @@ function paintStartLine(ctx, track) {
 
 function paintBrakeBoards(ctx, track) {
   for (const board of track.brakeBoards) {
-    atSample(ctx, track, board.index, (track.width / 2 + 2.2) * board.side, Math.PI / 2);
+    atSample(ctx, track, board.index, (track.width / 2 + 2.2) * board.side);
+    ctx.rotate(-track.heading[board.index]);
     ctx.fillStyle = 'rgba(0,0,0,0.35)';
     ctx.fillRect(-1.3, -0.7, 3.2, 2.2);
     ctx.fillStyle = board.metres === 50 ? '#ffd23f' : '#ffffff';

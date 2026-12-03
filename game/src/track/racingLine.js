@@ -68,11 +68,17 @@ export function computeSpeedProfile(track, car) {
   return { brakeLimited: v, achievable: reach, lapTime };
 }
 
-export function placeBrakeBoards(track, profile, topSpeed) {
-  const boards = [];
+// A brake zone is a corner where the reference car sheds 80 km/h or more between its fastest point in the
+// 300 m before the apex and the apex itself; those corners get 150/100/50 m boards.
+const BRAKE_ZONE_LOSS = 80 / 3.6;
+
+export function placeBrakeBoards(track, profile) {
+  const boards = [], v = profile.achievable, n = track.n;
   for (const corner of track.corners) {
-    const vMin = profile.achievable[corner.apex];
-    if (vMin > topSpeed * 0.72) continue;
+    let entry = 0;
+    for (let m = 0; m < 300 / track.ds; m += 1) entry = Math.max(entry, v[(corner.apex - m + n) % n]);
+    corner.speedLoss = entry - v[corner.apex];
+    if (corner.speedLoss < BRAKE_ZONE_LOSS) continue;
     corner.heavyBraking = true;
     const outside = -corner.dir;
     for (const metres of [150, 100, 50]) {

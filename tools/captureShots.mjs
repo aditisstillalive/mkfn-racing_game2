@@ -1,7 +1,7 @@
 // Captures the entry's screenshots: serves game/ (plus tools/shotScenes.js at /__shots/) on localhost, opens the
 // game in Chromium, stages each scene through window.ribbonline and saves a 1280x800 JPEG into screenshots/.
 // Fails on any console error, page error, failed or external request, or a JPEG over 256 KiB.
-//   xvfb-run -a node tools/captureShots.mjs [scene ...]
+//   xvfb-run -a node tools/captureShots.mjs [scene ...] [scene='{"json":"args"}' --out dir]
 // Playwright comes from ~/.makefun/tools (or PLAYWRIGHT_FROM); the browser from MKFN_CHROME when set.
 import http from 'node:http';
 import { readFile, stat, mkdir, readdir } from 'node:fs/promises';
@@ -15,7 +15,9 @@ const require = createRequire(join(process.env.PLAYWRIGHT_FROM || join(homedir()
 const { chromium } = require('playwright');
 
 export const SHOTS = [
-  { file: '1-race-cover.jpg', scene: 'cover', args: { circuit: 'copperback', seed: 4, minLap: 1, minKmh: 160, maxKmh: 220, radius: 40, until: 230 } },
+  // Cover: Lanternport at night, lap 2, a five-car pack at 190 km/h just past the line (found by scanning every
+// circuit, car and seed for the densest lap-2+ moment at 160-220 km/h; drop t to search again with minLap etc).
+  { file: '1-race-cover.jpg', scene: 'cover', args: { circuit: 'lanternport', car: 'kestrel', seed: 4, gridSlot: 5, t: 74.9 } },
   { file: '2-circuits-and-cars.jpg', scene: 'garage', args: {} },
   { file: '3-career.jpg', scene: 'career', args: {} },
   { file: '4-results.jpg', scene: 'results', args: {} },
@@ -41,7 +43,11 @@ function serve() {
   return new Promise((ok) => server.listen(0, '127.0.0.1', () => ok(server)));
 }
 
-const wanted = process.argv.slice(2);
+const argv = process.argv.slice(2);
+const outAt = argv.indexOf('--out');
+const outDir = outAt >= 0 ? argv.splice(outAt, 2)[1] : join(repo, 'screenshots');
+const overrides = Object.fromEntries(argv.filter((a) => a.includes('=')).map((a) => [a.split('=')[0], JSON.parse(a.slice(a.indexOf('=') + 1))]));
+const wanted = argv.map((a) => a.split('=')[0]);
 const server = await serve();
 const base = `http://127.0.0.1:${server.address().port}`;
 async function chromePath() {
@@ -52,7 +58,7 @@ async function chromePath() {
 }
 const browser = await chromium.launch({ executablePath: await chromePath(), headless: false });
 const problems = [];
-await mkdir(join(repo, 'screenshots'), { recursive: true });
+await mkdir(outDir, { recursive: true });
 for (const shot of SHOTS.filter((s) => !wanted.length || wanted.includes(s.scene))) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   const note = (kind, text) => problems.push(`${shot.scene} ${kind}: ${text}`);
@@ -66,9 +72,9 @@ for (const shot of SHOTS.filter((s) => !wanted.length || wanted.includes(s.scene
   const info = await page.evaluate(async ({ scene, args }) => {
     const { stage } = await import('/__shots/shotScenes.js');
     return stage(window.ribbonline, scene, args);
-  }, shot);
+  }, { scene: shot.scene, args: { ...shot.args, ...overrides[shot.scene] } });
   await page.waitForTimeout(800);
-  const path = join(repo, 'screenshots', shot.file);
+  const path = join(outDir, shot.file);
   await page.screenshot({ path, type: 'jpeg', quality: 90 });
   const bytes = (await stat(path)).size;
   if (bytes > 262144) note('size', `${bytes} bytes is over 256 KiB`);

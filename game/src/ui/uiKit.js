@@ -3,7 +3,7 @@
 export const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
 export const MONO = 'ui-monospace, Menlo, Consolas, "Liberation Mono", monospace';
 export const COLORS = {
-  panel: 'rgba(9,13,24,0.80)', edge: 'rgba(255,255,255,0.10)', text: '#eef3ff', dim: '#8d99b3', white: '#ffffff', ink: '#111111',
+  panel: 'rgba(9,13,24,0.9)', edge: 'rgba(255,255,255,0.10)', text: '#eef3ff', dim: '#8d99b3', white: '#ffffff', ink: '#111111',
   accent: '#19e3ff', gold: '#ffd166', green: '#7cff6b', red: '#ff4d5e', purple: '#c77dff', orange: '#ff9f43', ice: '#4cc9f0',
 };
 

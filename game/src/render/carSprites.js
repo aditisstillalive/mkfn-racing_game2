@@ -71,7 +71,7 @@ const BODIES = {
     ctx.lineTo(L * 0.2, W * 0.5); ctx.quadraticCurveTo(L * 0.42, W * 0.5, L * 0.5, W * 0.2);
     ctx.closePath(); ctx.fill();
     ctx.fillStyle = sheen(ctx, L, W); ctx.fill();
-    glass(ctx, [[L * 0.2, -0.15], [L * 0.02, -0.5], [-L * 0.12, -0.42], [-L * 0.1, 0.05], [L * 0.05, 0.12]]);
+    glass(ctx, [[L * 0.22, 0], [L * 0.08, -0.45], [-L * 0.12, -0.4], [-L * 0.12, 0.4], [L * 0.08, 0.45]]);
     ctx.fillStyle = a;
     ctx.fillRect(-L * 0.42, -0.06, L * 0.36, 0.12);
     ctx.fillRect(-L * 0.52, -W * 0.46, 0.35, W * 0.92);

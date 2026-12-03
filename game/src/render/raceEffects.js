@@ -55,7 +55,7 @@ export function updateEffects(fx, race, dt) {
       const dust = offRoad ? DUST[car.surface] || DUST.dirt : (race.track.theme.surface === 'dirt' ? DUST.dirt : null);
       spawn(fx, {
         kind: 'smoke', x: wx, y: wy, vx: car.vx * 0.25 + (rng.next() - 0.5) * 3, vy: car.vy * 0.25 + (rng.next() - 0.5) * 3,
-        life: 0, max: 0.7 + rng.next() * 0.7, size: 0.7, grow: 2.2, color: dust || '#e9e9ee', alpha: dust ? 0.45 : 0.34,
+        life: 0, max: 0.7 + rng.next() * 0.7, size: 0.9, grow: 2.6, color: dust || '#e9e9ee', alpha: dust ? 0.4 : 0.28,
       });
     }
     if (car.draft > 0.35 && rng.next() < dt * 25) {
@@ -104,8 +104,11 @@ export function drawParticles(ctx, fx, bounds) {
       ctx.lineTo(p.x - Math.cos(p.heading) * p.len, p.y - Math.sin(p.heading) * p.len);
       ctx.stroke();
     } else {
-      ctx.globalAlpha = p.alpha * t;
-      ctx.fillStyle = p.color;
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size);
+      g.addColorStop(0, p.color);
+      g.addColorStop(1, `${p.color}00`);
+      ctx.globalAlpha = p.alpha * t * Math.min(1, p.life / 0.12);
+      ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
       ctx.fill();

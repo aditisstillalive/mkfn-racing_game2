@@ -16,7 +16,7 @@ export function getTrack(id) {
     const ref = carById(REFERENCE_CAR);
     track.profiles = new Map();
     const refProfile = getProfile(track, ref);
-    placeBrakeBoards(track, refProfile, ref.topSpeed);
+    placeBrakeBoards(track, refProfile);
     track.scenery = layoutScenery(track);
     tracks.set(id, track);
   }

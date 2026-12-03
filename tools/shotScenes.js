@@ -5,6 +5,7 @@ import { createRace, advanceRace, classify } from '/src/race/raceSession.js';
 import { createEffects, updateEffects } from '/src/render/raceEffects.js';
 import { createCamera, followCar } from '/src/render/camera.js';
 import { CUPS } from '/src/data/careerCups.js';
+import { mixedField } from '/src/data/cars.js';
 import { newCareer, recordCareerRace, cupRivals, buyUpgrade } from '/src/career/careerState.js';
 
 const DT = 1 / 60;
@@ -13,7 +14,7 @@ const IDLE = { steer: 0, throttle: 0, brake: 0, handbrake: false };
 function raceOptions(a) {
   return {
     circuitId: a.circuit || 'saltmarsh', laps: 3, playerCar: a.car || 'mako',
-    rivalCars: ['ironhide', 'mako', 'bramble', 'mako', 'ironhide', 'kestrel', 'mako', 'bramble'],
+    rivalCars: mixedField(a.car || 'mako'),
     seed: a.seed ?? 4, autopilot: true, gridSlot: a.gridSlot ?? 5,
   };
 }

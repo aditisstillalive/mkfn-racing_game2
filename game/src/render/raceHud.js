@@ -141,12 +141,12 @@ function drawCarStatus(ctx, race, player, x, y) {
   panel(ctx, x, y, 330, 134);
   text(ctx, 'TYRES', x + 14, y + 22, '11 dim');
   ctx.fillStyle = 'rgba(255,255,255,0.12)';
-  ctx.beginPath(); ctx.roundRect(x + 42, y + 36, 34, 66, 10); ctx.fill();
-  [[0, 0], [60, 0], [0, 44], [60, 44]].forEach(([dx, dy], w) => {
-    const tx = x + 20 + dx, ty = y + 32 + dy;
+  ctx.beginPath(); ctx.roundRect(x + 62, y + 36, 26, 66, 9); ctx.fill();
+  [[0, 0], [50, 0], [0, 44], [50, 44]].forEach(([dx, dy], w) => {
+    const tx = x + 42 + dx, ty = y + 32 + dy;
     ctx.fillStyle = tempColor(car.tyreTemp[w]);
-    ctx.beginPath(); ctx.roundRect(tx, ty, 18, 30, 5); ctx.fill();
-    text(ctx, `${Math.round(car.tyreTemp[w])}°`, w % 2 ? tx + 22 : tx - 4, ty + 20, `11 mono ${w % 2 ? '' : 'right'}`);
+    ctx.beginPath(); ctx.roundRect(tx, ty, 16, 30, 5); ctx.fill();
+    text(ctx, `${Math.round(car.tyreTemp[w])}°`, w % 2 ? tx + 20 : tx - 4, ty + 20, `11 mono ${w % 2 ? '' : 'right'}`);
   });
   text(ctx, `WEAR ${Math.round(car.tyreWear * 100)}%`, x + 14, y + 126, '11 dim mono');
   const col = x + 150, onRoad = car.surface === race.track.theme.surface || car.surface === 'kerb';
