@@ -72,10 +72,12 @@ export function pushEvent(race, text, color = '#ffffff', ttl = 2.2, big = false)
 }
 
 export function advanceRace(race, elapsed, controls) {
-  let left = Math.min(elapsed, 0.1);
-  while (left > 1e-9) {
+  // Fixed 120 Hz steps; whatever is left over carries to the next frame, so any refresh rate runs at real time.
+  // The 1e-9 slack keeps a 60 Hz frame at exactly two steps despite float rounding.
+  race.stepCarry = (race.stepCarry || 0) + Math.min(elapsed, 0.1);
+  while (race.stepCarry > STEP - 1e-9) {
     stepRace(race, STEP, controls);
-    left -= STEP;
+    race.stepCarry -= STEP;
   }
   for (const e of race.events) e.age += elapsed;
   race.events = race.events.filter((e) => e.age < e.ttl);
